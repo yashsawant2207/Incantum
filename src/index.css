@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #090604;
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+}
+
+.font-display {
+  font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-arcane {
+  font-family: 'Cinzel', Georgia, 'Times New Roman', serif;
+}
+
+@keyframes arcane-spin-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes arcane-spin-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.arcane-spin-slow-cw {
+  animation: arcane-spin-cw 58s linear infinite;
+  transform-origin: center;
+}
+
+.arcane-spin-slow-ccw {
+  animation: arcane-spin-ccw 46s linear infinite;
+  transform-origin: center;
+}
+
+.arcane-spin-emblem-cw {
+  animation: arcane-spin-cw 22s linear infinite;
+  transform-origin: center;
+}
+
+.arcane-spin-emblem-ccw {
+  animation: arcane-spin-ccw 18s linear infinite;
+  transform-origin: center;
+}
+
+/* Warm Eldritch amber/gold range slider for sustain control */
+input[type='range'].playit-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].playit-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 61, 0, 0.35),
+    rgba(255, 153, 0, 0.45),
+    rgba(255, 247, 214, 0.5)
+  );
+}
+
+input[type='range'].playit-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 9999px;
+  background: #fff7d6;
+  border: 2px solid #ff9900;
+  box-shadow: 0 0 12px rgba(255, 153, 0, 0.75);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+input[type='range'].playit-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+  box-shadow: 0 0 18px rgba(255, 180, 50, 0.95);
+}
+
+input[type='range'].playit-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 61, 0, 0.35),
+    rgba(255, 153, 0, 0.45),
+    rgba(255, 247, 214, 0.5)
+  );
+}
+
+input[type='range'].playit-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #fff7d6;
+  border: 2px solid #ff9900;
+  box-shadow: 0 0 12px rgba(255, 153, 0, 0.75);
+}
