@@ -1,5 +1,6 @@
 import {
   BASE_NOTES,
+  INDIAN_SWARA_NAMES,
   MAX_MIDI,
   MIN_MIDI,
   MIN_STRING_LENGTH_PX,
@@ -96,9 +97,32 @@ export interface PitchInfo {
   midi: number;
   freq: number;
   noteName: string;
+  swara: string;
   cents: number;
   pitchClass: number;
   color: StringColor;
+}
+
+/**
+ * Formats Hindustani swara relative to the active tonic (Sa = baseMidi).
+ * - Lower octave (Mandra saptak): prefix '.' per octave (e.g., .Pa)
+ * - Middle octave (Madhya saptak): plain swara (e.g., Ga)
+ * - Upper octave (Taar saptak): suffix "'" per octave (e.g., Sa')
+ */
+export function getIndianSwara(midi: number, baseMidi: number): string {
+  const nearestMidi = Math.round(midi);
+  const diff = nearestMidi - baseMidi;
+  const swaraIdx = ((diff % 12) + 12) % 12;
+  const octaveOffset = Math.floor(diff / 12);
+  const name = INDIAN_SWARA_NAMES[swaraIdx];
+
+  if (octaveOffset < 0) {
+    return `${'.'.repeat(Math.min(2, Math.abs(octaveOffset)))}${name}`;
+  }
+  if (octaveOffset > 0) {
+    return `${name}${"'".repeat(Math.min(2, octaveOffset))}`;
+  }
+  return name;
 }
 
 /**
@@ -128,12 +152,14 @@ export function calculatePitchFromLength(
   const pitchClass = ((nearestMidi % 12) + 12) % 12;
   const octave = Math.floor(nearestMidi / 12) - 1;
   const noteName = `${NOTE_NAMES[pitchClass]}${octave}`;
+  const swara = getIndianSwara(midi, base.midi);
 
   return {
     length: lengthPx,
     midi,
     freq,
     noteName,
+    swara,
     cents,
     pitchClass,
     color: getArcaneColorForMidi(midi),

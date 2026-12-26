@@ -204,7 +204,7 @@ export const PlayITCanvas = forwardRef<PlayITCanvasHandle, PlayITCanvasProps>(
           settingsRef.current.pitchMode === 'fretless' && s.cents !== 0
             ? ` ${s.cents > 0 ? '+' : ''}${s.cents}¢`
             : '';
-        return `${s.noteName}${cents} · ${Math.round(s.freq)} Hz`;
+        return `${s.noteName} · ${s.swara}${cents} · ${Math.round(s.freq)} Hz`;
       };
 
       const loop = (nowMs: number) => {
@@ -248,7 +248,7 @@ export const PlayITCanvas = forwardRef<PlayITCanvasHandle, PlayITCanvasProps>(
             glRenderer.spawnPluckBurst(ev);
             const pluckedStr = result.strings.find((s) => s.id === ev.stringId);
             if (pluckedStr) {
-              newestPluckedNote = `${pluckedStr.noteName} · ${Math.round(pluckedStr.freq)} Hz`;
+              newestPluckedNote = `${pluckedStr.noteName} · ${pluckedStr.swara} · ${Math.round(pluckedStr.freq)} Hz`;
             }
           }
 
@@ -318,8 +318,8 @@ export const PlayITCanvas = forwardRef<PlayITCanvasHandle, PlayITCanvasProps>(
               const p = result.previewString;
               previewEl.style.opacity = '1';
               previewEl.textContent = p.valid
-                ? `${p.noteName} · ${Math.round(p.freq)} Hz`
-                : 'TOO SHORT';
+                ? `${p.noteName} · ${p.swara} · ${Math.round(p.freq)} Hz`
+                : 'Too short';
               positionLeftLabel(previewEl, p.p1.x, p.p1.y, p.p2.x, p.p2.y);
             } else {
               previewEl.style.opacity = '0';
@@ -420,14 +420,14 @@ export const PlayITCanvas = forwardRef<PlayITCanvasHandle, PlayITCanvasProps>(
                 labelRefs.current[idx] = el;
               }}
               style={{ opacity: 0, willChange: 'transform, opacity' }}
-              className="font-mono-num absolute left-0 top-0 rounded-full border border-amber-400/20 bg-black/40 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-amber-100/85 shadow-md backdrop-blur-sm transition-opacity duration-150"
+              className="font-mono-num absolute left-0 top-0 rounded-full border border-amber-400/20 bg-black/40 px-2.5 py-0.5 text-[10px] font-medium tracking-wide text-amber-100/90 whitespace-nowrap shadow-md backdrop-blur-sm transition-opacity duration-150"
             />
           ))}
 
           <div
             ref={previewLabelRef}
             style={{ opacity: 0, willChange: 'transform, opacity' }}
-            className="font-mono-num absolute left-0 top-0 rounded-full border border-amber-400/35 bg-black/50 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#FFF7D6] backdrop-blur-sm transition-opacity duration-100"
+            className="font-mono-num absolute left-0 top-0 rounded-full border border-amber-400/35 bg-black/50 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-[#FFF7D6] whitespace-nowrap backdrop-blur-sm transition-opacity duration-100"
           />
 
           <div

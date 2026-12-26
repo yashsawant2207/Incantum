@@ -243,6 +243,7 @@ export class PlayITGestureController {
       s.midi = info.midi;
       s.freq = info.freq;
       s.noteName = info.noteName;
+      s.swara = info.swara;
       s.cents = info.cents;
       s.pitchClass = info.pitchClass;
       s.color = info.color;
@@ -411,6 +412,7 @@ export class PlayITGestureController {
         midi: info.midi,
         freq: info.freq,
         noteName: info.noteName,
+        swara: info.swara,
         cents: info.cents,
         pitchClass: info.pitchClass,
         color: info.color,
@@ -596,6 +598,7 @@ export class PlayITGestureController {
           target.midi = info.midi;
           target.freq = info.freq;
           target.noteName = info.noteName;
+          target.swara = info.swara;
           target.cents = info.cents;
           target.pitchClass = info.pitchClass;
           target.color = info.color;
@@ -748,6 +751,7 @@ export class PlayITGestureController {
         midi: info.midi,
         freq: info.freq,
         noteName: info.noteName,
+        swara: info.swara,
         cents: info.cents,
         color: info.color,
         lockedA: this.creating.lockedA,

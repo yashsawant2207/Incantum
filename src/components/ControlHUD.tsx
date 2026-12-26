@@ -136,7 +136,7 @@ export function ControlHUD({
           {telemetry.lastPluckedNote && telemetry.gestureMode === 'IDLE' && (
             <>
               <div className="hidden h-3.5 w-px bg-amber-500/25 sm:block" />
-              <span className="hidden font-mono-num text-[11px] font-medium uppercase tracking-wide text-amber-300 sm:inline">
+              <span className="hidden font-mono-num text-[11px] font-medium tracking-wide text-amber-300 sm:inline">
                 ♪ {telemetry.lastPluckedNote}
               </span>
             </>
@@ -221,10 +221,10 @@ export function ControlHUD({
 
           <div className="hidden h-6 w-px bg-amber-500/25 sm:block" />
 
-          {/* Root / Base Note Selector */}
+          {/* Root / Base Note (Sa) Selector */}
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-300/65">
-              Root
+              Root (Sa)
             </span>
             <div className="flex items-center rounded-xl border border-amber-500/25 bg-black/35 p-0.5">
               {BASE_NOTE_OPTIONS.map((note) => (

@@ -44,6 +44,25 @@ export const NOTE_NAMES = [
   'B',
 ] as const;
 
+/**
+ * Hindustani / Indian Classical swaras relative to movable Root (Sa = 0).
+ * Lowercase = Komal (flat), Capitalized = Shuddha (natural), Ma♯ = Teevra Ma.
+ */
+export const INDIAN_SWARA_NAMES = [
+  'Sa',
+  're',
+  'Re',
+  'ga',
+  'Ga',
+  'Ma',
+  'Ma♯',
+  'Pa',
+  'dha',
+  'Dha',
+  'ni',
+  'Ni',
+] as const;
+
 export const MAX_STRINGS = 8;
 export const REFERENCE_LENGTH_PX = 320;
 export const MIN_STRING_LENGTH_PX = 40;
@@ -85,6 +104,7 @@ export interface VirtualString {
   midi: number;
   freq: number;
   noteName: string;
+  swara: string;
   cents: number;
   pitchClass: number;
   color: StringColor;
@@ -99,6 +119,7 @@ export interface PreviewString {
   midi: number;
   freq: number;
   noteName: string;
+  swara: string;
   cents: number;
   color: StringColor;
   lockedA: boolean;
